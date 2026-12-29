@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./8Doors.sh</path>
+    <name>8Doors</name>
+    <desc>8Doors: Arum's Afterlife Adventure is a hand-drawn metroidvania set in a Korean folk-tale afterlife. Arum goes down into purgatory to look for her father's soul, through eight doors and the guardians behind them.</desc>
+    <releasedate>20210408T000000</releasedate>
+    <developer>Rootless Studio</developer>
+    <publisher>NEOWIZ</publisher>
+    <genre>Action</genre>
+    <image>./8doors/screenshot.png</image>
+  </game>
+</gameList>

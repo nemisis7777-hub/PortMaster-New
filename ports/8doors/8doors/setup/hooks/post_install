@@ -1,0 +1,17 @@
+# 8Doors, after the install (sourced by the setup: GAMEDIR, SEVENZ, fail).
+# The game's data passes 2 GiB, so it is packed as an APK with an OBB, and with an OBB mounted Unity's
+# player does not copy the game's assemblies out of the APK: the game then stops at its start
+# ("mscorlib.dll was not found"). They are taken out of the APK here, once; port.env points Mono at
+# them (UA_MONO64_MANAGED).
+apk=$(ls "$GAMEDIR"/*.apk 2>/dev/null | head -n 1)
+[ -n "$apk" ] || fail "The game's APK is not in the port folder."
+rm -rf "$GAMEDIR/managed.new"; mkdir -p "$GAMEDIR/managed.new" || fail "Could not write to the card."
+if [ -x "$SEVENZ" ]; then
+  "$SEVENZ" x -y -bso0 -bsp0 -o"$GAMEDIR/managed.new" "$apk" 'assets/bin/Data/Managed/*' || fail "Could not take the game's assemblies out of the APK."
+else
+  unzip -q -o "$apk" 'assets/bin/Data/Managed/*' -d "$GAMEDIR/managed.new" || fail "Could not take the game's assemblies out of the APK (no 7zzs, no unzip)."
+fi
+[ -f "$GAMEDIR/managed.new/assets/bin/Data/Managed/mscorlib.dll" ] || fail "The APK holds no mscorlib.dll."
+rm -rf "$GAMEDIR/managed" && mv "$GAMEDIR/managed.new/assets/bin/Data/Managed" "$GAMEDIR/managed" || fail "Could not install the game's assemblies."
+rm -rf "$GAMEDIR/managed.new"
+echo "the game's assemblies: $(ls "$GAMEDIR/managed" | wc -l) files in managed/ (UA_MONO64_MANAGED)"

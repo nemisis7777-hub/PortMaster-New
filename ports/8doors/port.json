@@ -1,0 +1,41 @@
+{
+    "version": 4,
+    "name": "8doors.zip",
+    "items": [
+        "8Doors.sh",
+        "8doors"
+    ],
+    "items_opt": [],
+    "attr": {
+        "title": "8Doors",
+        "porter": [
+            "nemisis7777-hub"
+        ],
+        "desc": "8Doors: Arum's Afterlife Adventure is a hand-drawn metroidvania set in a Korean folk-tale afterlife. Arum goes down into purgatory to look for her father's soul, through eight doors and the guardians behind them.",
+        "desc_md": null,
+        "inst": "You need your own copy of the game: the Windows build from GOG (Unity 2021.1.2f1). The port was made and tested with the GOG copy; the Steam copy has not been tested. Copy the installed game folder (the one with 8Doors.exe and 8Doors_Data) into ports/8doors/gamedata, then start the port. The first start converts the game on the handheld: about an hour, once. The game copy is about 8 GB and the conversion needs room beside it: have at least 16 GB free on the card before copying. Keep the handheld charging and do not switch it off.",
+        "inst_md": null,
+        "genres": [
+            "action",
+            "adventure",
+            "platformer"
+        ],
+        "image": null,
+        "rtr": false,
+        "exp": false,
+        "runtime": [],
+        "store": [
+            {
+                "name": "GOG",
+                "gameurl": "https://www.gog.com/game/8doors_arums_afterlife_adventure",
+                "developerurl": "https://www.gog.com/game/8doors_arums_afterlife_adventure"
+            }
+        ],
+        "availability": "paid",
+        "reqs": [],
+        "arch": [
+            "aarch64"
+        ],
+        "min_glibc": "2.30"
+    }
+}

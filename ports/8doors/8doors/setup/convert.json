@@ -1,0 +1,27 @@
+{
+ "steps": [
+  "shaders",
+  "settings",
+  "audio",
+  "quality",
+  "textures"
+ ],
+ "settings": {
+  "graphics_apis": [
+   11
+  ]
+ },
+ "shaders": {
+  "from": [
+   "d3d11"
+  ]
+ },
+ "textures": {
+  "lowmem_scale": 0.375,
+  "lowmem_block": [
+   6,
+   6
+  ],
+  "sharp_names": "SDF|tmpro|Font Texture"
+ }
+}
